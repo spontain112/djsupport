@@ -1,18 +1,14 @@
 name: Live Spotify smoke check
 
 # Explicitly authorized live boundary check. It is never part of the offline
-# release gate: it runs on a schedule and on manual dispatch only, uses the
-# application client-credentials flow (no user account, no playlist access),
-# searches for one public catalogue track, and prints no token or secret.
+# release gate: it runs only on manual dispatch, uses the application
+# client-credentials flow (no user account, no playlist access), searches for
+# one public catalogue track, and prints no token or secret.
 #
 # Configure the SPOTIPY_CLIENT_ID and SPOTIPY_CLIENT_SECRET repository secrets
-# from a Spotify Developer application before enabling the schedule. GitHub
-# disables scheduled workflows in repositories with no activity for 60 days;
-# re-enable the workflow from the Actions tab when that happens.
+# from a Spotify Developer application before running it.
 
 'on':
-  schedule:
-    - cron: "23 5 * * 1"
   workflow_dispatch:
 
 permissions:

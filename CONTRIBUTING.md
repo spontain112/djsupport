@@ -72,7 +72,7 @@ djsupport/
 tests/           Offline behavior, adapter, migration, privacy, and package tests
 scripts/candidate_qualification.py Publication-free candidate evidence gate
 scripts/sqlite_runtime_delivery.py Binary-only clean-install/provenance gate
-scripts/spotify_live_smoke.py Scheduled, explicitly authorized live Spotify search probe
+scripts/spotify_live_smoke.py Manual, explicitly authorized live Spotify search probe
 scripts/contracts/ Versioned release-tooling input and evidence contracts
 docs/adr/        Architecture decisions
 docs/plans/      Product roadmap and retained implementation history
@@ -157,7 +157,7 @@ and privacy-reviewed.
 
 ## Live smoke check
 
-The `Live Spotify smoke check` workflow runs weekly and on manual dispatch. It
+Run `Live Spotify smoke check` on demand from the Actions tab. It
 authenticates with the application client-credentials flow, searches for one
 public catalogue track through `search_track`, and fails when authentication
 or the search boundary breaks. It reads no user account, playlist, or private
